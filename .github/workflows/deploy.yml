@@ -1,0 +1,50 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-blog
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - name: Build blog and editor
+        env:
+          VITE_BLOG_REPO: ${{ github.repository }}
+          NODE_OPTIONS: --max_old_space_size=8192
+        run: pnpm run docs:build
+      - name: Publish to the owner's Pages repository
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          set -eu
+          : "${DEPLOY_TOKEN:?请在源码仓库设置 DEPLOY_TOKEN}"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          target="$owner/$owner.github.io"
+          if [[ "${GITHUB_REPOSITORY,,}" == "$target" ]]; then
+            echo "源码仓库和 Pages 仓库必须不同"
+            exit 1
+          fi
+          cd docs/.vuepress/dist
+          git init -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy from $GITHUB_REPOSITORY@$GITHUB_SHA"
+          git push --force "https://x-access-token:${DEPLOY_TOKEN}@github.com/$target.git" main
