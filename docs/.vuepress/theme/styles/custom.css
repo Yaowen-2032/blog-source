@@ -51,11 +51,12 @@ body .vp-home .vp-home-banner .content {
 }
 .vp-home .vp-home-banner .content h2.hero-name {
   color: #4e3024;
-  font: bold clamp(52px, 6.8vw, 130px)/1.02 var(--nest-display);
-  max-width: 4.45em;
+  font: bold min(6.6vw, 130px)/1.02 var(--nest-display);
+  max-width: 5.4em;
   letter-spacing: -0.045em;
   text-wrap: balance;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 .vp-home .vp-home-banner .content p.hero-tagline {
   color: #586b38;
@@ -142,8 +143,9 @@ body .vp-home .vp-home-banner .content {
     padding: 0 14px;
   }
   .vp-home .vp-home-banner .content h2.hero-name {
+    margin-inline: auto;
     max-width: none;
-    font-size: clamp(34px, 10vw, 72px);
+    font-size: min(9vw, 72px);
   }
   .vp-home .vp-home-banner .content p.hero-tagline {
     margin-top: 1em;
@@ -159,5 +161,11 @@ body .vp-home .vp-home-banner .content {
   }
   [data-theme='dark'] .vp-home-banner .banner-mask {
     background: linear-gradient(#263721dc 33%, transparent 70%);
+  }
+}
+@media (max-aspect-ratio: 6/5) and (max-width: 600px) {
+  .vp-home .vp-home-banner .content h2.hero-name {
+    max-width: 5.4em;
+    font-size: min(12vw, 5.8svh, 58px);
   }
 }

@@ -442,7 +442,11 @@ textarea:focus {
   font-size: clamp(10px, 1.9cqw, 16px);
 }
 .welcome strong {
-  font: bold 8cqw/1.02 Georgia, serif;
+  display: block;
+  max-width: 5.4em;
+  font: bold 7.85cqw/1.02 Georgia, serif;
+  word-break: normal;
+  overflow-wrap: break-word;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
