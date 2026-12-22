@@ -1,4 +1,5 @@
 <script setup>
+import profile from '../docs/.vuepress/profile.json'
 import { drafts } from './storage'
 import { forgetLogin } from './session'
 import {
@@ -597,7 +598,7 @@ function transfer(e) {
 <template>
   <header>
     <a class="brand" href="/" aria-label="博客首页"
-      ><img :src="'/plume.svg'" alt="" />我的博客</a
+      ><img :src="profile.avatar" alt="" />{{ profile.name }}</a
     >
     <nav class="backnav">
       <button

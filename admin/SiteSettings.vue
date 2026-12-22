@@ -418,12 +418,15 @@ textarea:focus {
 .welcome {
   position: relative;
   isolation: isolate;
-  min-height: 370px;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
   border-radius: 10px;
   overflow: hidden;
-  padding: 52px 9%;
-  color: white;
-  background: #333;
+  padding: 5% 8%;
+  color: #4e3024;
+  background: #fff7dd;
   overflow-wrap: anywhere;
 }
 .welcome img {
@@ -432,34 +435,39 @@ textarea:focus {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.85;
   z-index: -1;
 }
 .welcome div {
-  text-shadow: 0 1px 6px #2229;
+  width: 46%;
+  font-size: clamp(10px, 1.9cqw, 16px);
 }
 .welcome strong {
-  font-size: 52px;
+  font: bold 8cqw/1.02 Georgia, serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 .welcome h3 {
-  font-size: 20px;
-  margin: 8px 0;
+  color: #586b38;
+  font-size: inherit;
+  margin: 1.4em 0 0;
 }
 .welcome h3:before {
   content: '';
-  width: 52px;
+  width: 2em;
   display: inline-block;
   border-top: 1px solid;
-  margin: 0 12px 6px 0;
+  margin: 0 0.8em 0.3em 0;
 }
 .welcome span {
   display: inline-block;
   border-radius: 22px;
-  color: #333;
-  background: #f6f6f7;
-  text-shadow: none;
-  padding: 8px 20px;
-  margin-top: 22px;
+  color: #fffdeb;
+  background: #506d3f;
+  padding: 0.48em 1.4em;
+  margin-top: 1.3em;
+}
+.welcome span::after {
+  content: ' →';
 }
 dialog {
   width: min(780px, 94vw);
@@ -485,12 +493,8 @@ dialog {
     padding: 10px;
     font-size: 13px;
   }
-  .welcome {
-    min-height: 245px;
-    padding: 24px;
-  }
-  .welcome strong {
-    font-size: 35px;
+  .welcome h3::before {
+    display: none;
   }
 }
 </style>

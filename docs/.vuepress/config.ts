@@ -22,7 +22,7 @@ export default defineUserConfig({
 
   head: [
     // 配置站点图标
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/plume.svg' }],
+    ['link', { rel: 'icon', href: profile.avatar }],
   ],
 
   bundler: viteBundler(),

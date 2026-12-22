@@ -19,7 +19,7 @@ import profile from './profile.json'
  * @see https://theme-plume.vuejs.press/config/theme/
  */
 export default defineThemeConfig({
-  logo: '/plume.svg',
+  logo: profile.avatar,
 
   appearance: true,  // 配置 深色模式
 

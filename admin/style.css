@@ -5,14 +5,14 @@
     ui-sans-serif,
     system-ui,
     sans-serif;
-  --bg: #f6f6f7;
+  --bg: #f7f6ea;
   --panel: white;
-  --text: #3c3c43;
-  --hint: #707079;
-  --line: #e2e2e3;
-  --brand: #437996;
-  --tint: #edf5fa;
-  --faint: #fafafb;
+  --text: #493529;
+  --hint: #756c5c;
+  --line: #e9e4d5;
+  --brand: #467047;
+  --tint: #eff5de;
+  --faint: #fcfbf5;
   --shadow: 0 1px 3px #0001, 0 1px 2px #00000008;
   color: var(--text);
   background: var(--bg);
@@ -24,8 +24,8 @@
   --text: #e2e2e7;
   --hint: #a7a7b4;
   --line: #373740;
-  --brand: #91c4df;
-  --tint: #293d4b;
+  --brand: #b7da97;
+  --tint: #34432b;
   --faint: #26272d;
 }
 * {
@@ -199,12 +199,12 @@ main {
   background: var(--panel);
 }
 .primary {
-  background: #5086a1;
+  background: #55794b;
   color: white;
   border-color: transparent;
 }
 .primary:hover {
-  background: #3b708b;
+  background: #3d5d36;
   color: white;
 }
 .workspace {
@@ -602,7 +602,7 @@ input[role='switch']:before {
   border-radius: 50%;
 }
 input[role='switch']:checked {
-  background: #5086a1;
+  background: #55794b;
 }
 input[role='switch']:checked:before {
   left: 18px;
@@ -882,10 +882,15 @@ fieldset {
   gap: 22px;
 }
 .gate .brand {
-  font-size: 17px;
+  font: bold 21px Georgia, serif;
   color: var(--text);
 }
+.gate .brand img {
+  width: 34px;
+  height: 34px;
+}
 .signin {
+  border-radius: 20px;
   width: min(435px, 92vw);
   overflow: hidden;
 }

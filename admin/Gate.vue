@@ -1,4 +1,5 @@
 <script setup>
+import profile from '../docs/.vuepress/profile.json'
 import { ref, shallowRef, defineAsyncComponent, onMounted } from 'vue'
 import { Github, ArrowRight, LockKeyhole, LoaderCircle } from 'lucide-vue-next'
 import { connect, repo, disconnect } from './github'
@@ -50,15 +51,15 @@ window.addEventListener('pageshow', (e) => {
 <template>
   <Workspace v-if="initial" :initial="initial" :cache-warning="cacheWarning" />
   <div class="gate" v-else>
-    <a href="/" class="brand"><img :src="'/plume.svg'" alt="" />我的博客</a>
+    <a href="/" class="brand"><img :src="profile.avatar" alt="" />{{ profile.name }}</a>
     <div class="card signin">
-      <img :src="'/welcome.svg'" alt="" />
+      <img :src="'/additionfile/hello.webp'" alt="" />
       <form v-if="!repo" @submit.prevent>
-        <h1>博客后台</h1>
-        <p>本地空白模板尚未绑定仓库。部署后，请从新博客进入写作后台。</p>
+        <h1>小窝后台</h1>
+        <p>本地预览尚未绑定仓库。部署后，请从新博客进入写作后台。</p>
       </form>
       <form v-else @submit.prevent="login()">
-        <h1>博客后台</h1>
+        <h1>小窝后台</h1>
         <p>管理文章、草稿和图片</p>
         <p v-if="restoring" class="restoring" role="status">
           <LoaderCircle class="spin" />正在恢复登录并同步仓库…

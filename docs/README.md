@@ -2,16 +2,16 @@
 home: true
 config:
   - type: banner
-    banner: /welcome.svg
+    banner: /additionfile/nest.webp
     bannerMask:
-      light: 0.1
-      dark: 0.3
+      light: 0
+      dark: 0.25
     hero:
-      name: 我的博客
-      tagline: 记录生活
-      text: 欢迎来访
+      name: "Yeva's little nest"
+      tagline: "窗边有风，窝里有故事。"
+      text: ""
       actions:
-        - text: 进入博客
+        - text: 进窝看看
           link: /blog/
           theme: alt
 ---

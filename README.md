@@ -1,4 +1,4 @@
-# 我的博客
+# Yeva's little nest
 
 这是源码仓库。发布后，点博客导航栏的「写作」即可管理文章、图片和站点设置。日常使用见 [后台说明](admin/README.md)。
 
@@ -8,7 +8,7 @@
 2. 在 GitHub 创建一个 Fine-grained personal access token，仅选**网站仓库**，授予 Contents 读写。在源码库的 Settings → Secrets and variables → Actions 添加名为 DEPLOY_TOKEN 的仓库密钥，值为这个令牌。不要将令牌写进文件。
 3. 将本地源码仓库推到新建的源码库。工作流会自动识别源码库和所有者，构建并覆盖同账号下「用户名.github.io」仓库的 main 分支。请确保这是新建的专用空仓库。
 4. 待源码库 Actions 中 deploy 成功后，在网站仓库 Settings → Pages 选择 Deploy from a branch，分支 main，目录 / (root)。等待网站发布。
-5. 为写作单独创建一个仅能读写**源码仓库** Contents 的 Fine-grained Token。访问新网站的 /admin/，使用它登录。先从「站点设置」更换名称、头像、简介和欢迎图，再点击「新建文章」。
+5. 为写作单独创建一个仅能读写**源码仓库** Contents 的 Fine-grained Token。访问新网站的 /admin/，使用它登录。在「文章管理」中编辑置顶的 Introboard 或新建文章。在「站点设置」里可以更换头像、简介、公告板封面及欢迎页图文。
 
 ## 两份本地文件
 
