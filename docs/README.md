@@ -7,7 +7,7 @@ config:
       light: 0
       dark: 0.25
     hero:
-      name: "Yeva's little nest"
+      name: "Yaowen's little nest"
       tagline: "here"
       text: ""
       actions:
