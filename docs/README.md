@@ -8,10 +8,10 @@ config:
       dark: 0.25
     hero:
       name: "Yeva's little nest"
-      tagline: "窗边有风，窝里有故事。"
+      tagline: "here"
       text: ""
       actions:
-        - text: 进窝看看
+        - text: Come in
           link: /blog/
           theme: alt
 ---
