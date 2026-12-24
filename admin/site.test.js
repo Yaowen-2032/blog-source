@@ -91,3 +91,20 @@ test('only explicit board changes create the first pinned article', () => {
   assert.equal(parse(post.meta).sticky, 100)
   assert.equal(post.body, '![Intro](/additionfile/writer/test.png)\n')
 })
+
+test('homepage settings update the moved Introboard at its actual path', () => {
+  const path = 'docs/blog/Archive/Welcome.md'
+  const board = {
+    path,
+    sha: 'revision',
+    raw: '---\ntitle: Introboard\nintroBoard: true\npermalink: /blog/Intro/\n---\nHello',
+  }
+  const moved = { ...files, [boardPath]: board }
+  const [change] = siteChanges(moved, {
+    ...siteValues(moved),
+    boardTitle: '新公告',
+  })
+  assert.equal(change.path, path)
+  assert.equal(change.sha, board.sha)
+  assert.equal(parseArticle(change.content).body, 'Hello')
+})
